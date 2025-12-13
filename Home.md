@@ -6,4 +6,4 @@
 
 - [[Timeline]] — 프로젝트 진행 이력
 - [[Guide]] — 개발 규칙 및 공통 가이드
-- [[Issues-and-Troubleshooting]] — 이슈 및 문제 해결 기록
+- [[Issues & Troubleshooting]] — 이슈 및 문제 해결 기록
