@@ -1,8 +1,11 @@
-## 시작하기
+## Intro
 
 - [[Home]]
 - [[Tech Stack]]
 
-## 개발 가이드
+## Guide
 
 - [[HTTP Client]]
+
+## Issue & Troubleshooting
+
