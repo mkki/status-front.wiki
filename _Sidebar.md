@@ -5,4 +5,4 @@
 
 ## 개발 가이드
 
-- [[API Client]]
+- [[HTTP Client]]
