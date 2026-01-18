@@ -5,7 +5,7 @@
 
 ## Architecture
 
-- [[Overview & Structure]]
+- [[Overview & Project Structure]]
 
 ## Timeline
 
