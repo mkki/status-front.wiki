@@ -29,3 +29,8 @@
 
 - msw
 - storybook
+
+### CI/CD
+
+- vercel
+- github actions
