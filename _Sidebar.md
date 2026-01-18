@@ -1,9 +1,9 @@
-## Intro
+## Introduction
 
 - [[Home]]
 - [[Tech Stack]]
 
-## Guide
+## Development Guide
 
 - [[HTTP Client]]
 
