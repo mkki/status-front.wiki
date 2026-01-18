@@ -4,9 +4,9 @@
 
 ### Why Webview
 
-1. 웹에서도 단독 실행 가능
-2. 스토어 배포 없이 빠른 수정 가능
-3. React Native 학습 부담 최소화
+- 웹에서도 단독 실행 가능
+- 스토어 배포 없이 빠른 수정 가능
+- React Native 학습 부담 최소화
 
 ### Why Multirepo
 
