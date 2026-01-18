@@ -1,6 +1,11 @@
 # HTTP Client
 
+Fetch API를 wrapping한 HTTP Client 가이드
 
+## 라이브러리를 사용하지 않은 이유
+
+- MVP로 진행하는 현 프로젝트에서 추가적인 학습 없이 빠르게 사용 가능함
+- 구현할 기능이 Fetch API만으로 충분함
 
 ## 설정
 
