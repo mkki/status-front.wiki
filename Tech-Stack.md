@@ -1,6 +1,7 @@
 ### 코어 프레임워크 및 언어
 
 - react
+- expo
 - typescript
 - vite
 
