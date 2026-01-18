@@ -208,5 +208,3 @@ const data = await api.get<any>('/data', options1);
 - `params` 옵션을 사용하여 쿼리 파라미터를 자동으로 URL 인코딩
 - 모든 HTTP 메서드(GET, POST, PUT, PATCH, DELETE)에서 params 사용 가능
 - interceptor, token은 추후 인증 관련 로직 작업 시 별도 파일로 추가 예정
-
-현재 변경된 내용 최신화
