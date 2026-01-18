@@ -3,9 +3,9 @@
 - [[Home]]
 - [[Tech Stack]]
 
-## Architecture
+## Architecture & Structure
 
-- [[Overview & Project Structure]]
+- [[Architecture & Structure]]
 
 ## Timeline
 
