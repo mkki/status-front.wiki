@@ -7,6 +7,9 @@
 
 ## Timeline
 
+- [[Team Phase]]
+- [[Solo Phase]]
+
 ## Development Guide
 
 - [[HTTP Client]]
