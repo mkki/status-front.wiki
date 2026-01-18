@@ -5,6 +5,8 @@
 
 ## Architecture
 
+- [[Overview & Structure]]
+
 ## Timeline
 
 - [[Team Phase]]
