@@ -1,6 +1,6 @@
 ## Overview
 
-상태창은 프론트엔드 프로젝트는 웹뷰 기반 앱(React Native) 저장소와 웹(React) 저장소로 구성되어 있습니다.
+상태창은 프론트엔드는 웹뷰 기반 앱(React Native) 저장소와 웹(React) 저장소로 구성되어 있습니다.
 
 ### Why Webview
 
