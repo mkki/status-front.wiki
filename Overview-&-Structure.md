@@ -13,9 +13,19 @@
 웹과 앱에서 공유되는 코드는 브릿지에서 사용되는 일부 타입 정의에 한정되어 있습니다.
 모노레포의 이점보다 단점이 크다고 판단되어 멀티레포로 구성했습니다.
 
-## Directory Structure
+## Project Structure
 
-```
+초기에는 팀원들이 모두 익숙한 역할 기반 구조 시작하였으나, 리팩토링 과정에서 **Feature-Sliced Design(FSD)** 구조로 전환했습니다.
+
+> FSD는 프론트엔드 애플리케이션의 코드를 구조화하기 위한 아키텍처 방법론입니다.
+> 이 방법론의 목적은 요구사항이 바뀌어도 코드 구조가 무너지지 않고, 새 기능을 쉽게 추가할 수 있는 프로젝트를 만드는 것입니다.
+> FSD는 코드를 얼마나 많은 책임을 가지는지와 다른 모듈에 얼마나 의존하는지에 따라 계층화합니다.
+>
+> https://feature-sliced.design/docs/get-started/overview
+
+### Folder Structure
+
+```bash
 src/
 ├── app/          # 앱 초기화, 라우터, 프로바이더, 전역 스타일
 ├── entities/     # 비즈니스 엔티티
@@ -26,13 +36,7 @@ src/
 └── assets/       # 정적 리소스
 ```
 
-### FSD Architecture
-
-Feature-Sliced Design(FSD)는 프론트엔드 애플리케이션의 코드를 구조화하기 위한 아키텍처 방법론입니다.
-이 방법론의 목적은 요구사항이 바뀌어도 코드 구조가 무너지지 않고, 새 기능을 쉽게 추가할 수 있는 프로젝트를 만드는 것입니다.
-FSD는 코드를 얼마나 많은 책임을 가지는지와 다른 모듈에 얼마나 의존하는지에 따라 계층화합니다.
-
-> https://feature-sliced.design/docs/get-started/overview
+### Why FSD
 
 ### 핵심 원칙
 
