@@ -1,5 +1,3 @@
-# HTTP Client
-
 Fetch API를 wrapping한 HTTP Client 가이드
 
 ## 라이브러리를 사용하지 않은 이유
