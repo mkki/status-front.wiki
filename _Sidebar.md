@@ -3,6 +3,8 @@
 - [[Home]]
 - [[Tech Stack]]
 
+## Architecture
+
 ## Timeline
 
 ## Development Guide
