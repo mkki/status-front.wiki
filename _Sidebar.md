@@ -1,6 +1,7 @@
+- [[Home]]
+
 ## Introduction
 
-- [[Home]]
 - [[Tech Stack]]
 
 ## Architecture & Structure
@@ -17,4 +18,3 @@
 - [[HTTP Client]]
 
 ## Issue & Troubleshooting
-
