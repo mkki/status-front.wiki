@@ -23,13 +23,21 @@ React Query를 도입하는 과정에서 공통 로딩/에러 처리, 쿼리 실
   - `isLoading`, `isFetching`, `isRefetching`를 구분 노출.
   - `useSuspenseQuery`를 통해 선언적 로딩 표현.
 
-## 현재 경향
+## 현재 기준
 
-구조 분리는 repository/service라는 명시적 2계층까지는 가지 않고, 순수 fetch 함수와 react-query 훅을 물리적으로 다른 파일에 나눠두는 형태로 정착했습니다. fetch 함수는 `src/shared/api/{entity}.ts`에 모여 있고 (`getUsersMainQuests`, `postUsersSubQuestLog` 등), react-query 훅은 `entities/*/api/`, `features/*/api/`, `pages/*/api/` 아래에 `use-get-*`, `use-post-*`, `use-patch-*`, `use-delete-*` 이름으로 한 훅당 한 파일로 둡니다. 컴포넌트에서 `useQuery`/`useMutation`을 직접 호출하는 사례는 없고 모두 커스텀 훅을 거칩니다.
+**규칙**
 
-queryKey는 Query Key Factory를 쓰지 않고 각 훅 안에서 인라인 배열로 선언하고 있습니다. 대체로 `['quest', 'me']`, `['sub-quests', 'user', id]`, `['quest', 'main-quests', attributes, theme]`처럼 도메인 이름을 앞에 두고 뒤에 파라미터를 붙이는 관례는 있으나, 같은 자원이 `['quest', 'me']`와 `['main-quest', 'user']`로 겹쳐 들어가는 사례가 있어 invalidate 시점에 두 키를 모두 호출해야 하는 식의 중복이 생기고 있습니다 (`use-post-user-sub-quest-log.ts`에서 여덟 개의 `invalidateQueries`를 나란히 부르는 흐름이 대표적입니다).
+- 순수 fetch 함수는 `src/shared/api/{entity}.ts`에, react-query 훅은 `entities|features|pages/*/api/` 아래에 분리합니다. 컴포넌트에서 `useQuery`/`useMutation`을 직접 호출하지 않고 모두 커스텀 훅을 거칩니다
+- 훅 네이밍은 `use-get-*`, `use-post-*`, `use-patch-*`, `use-delete-*`로 한 훅당 한 파일입니다
+- `QueryClient` 기본값: `throwOnError: true`, `retry: false`, `refetchOnWindowFocus: false`, `staleTime: 60s`, `gcTime: 5m`
+- 공통 로딩/에러는 `RootLayout`의 `ErrorBoundary` + `Suspense` 래핑으로 수렴합니다
+- queryKey는 훅 안에서 인라인 배열로 선언합니다. 도메인 이름을 앞, 파라미터를 뒤에 두는 관례를 따릅니다 (예: `['quest', 'main-quests', attributes, theme]`)
 
-공통 로딩/에러는 `RootLayout`에서 `ErrorBoundary`로 감싸고 그 안쪽을 `Suspense`로 덮는 구조를 깔아두었고, `QueryClient`에는 `throwOnError: true`, `retry: false`, `refetchOnWindowFocus: false`, `staleTime: 60s`, `gcTime: 5m`이 기본값으로 잡혀 있습니다. 다만 실제 데이터 훅은 전부 `useQuery`이고 `useSuspenseQuery`는 아직 한 곳도 쓰지 않고 있어서, Suspense 래퍼의 이점이 실질적으로는 페이지 전환 시 라우트 코드 스플릿 로딩에만 걸립니다. 페이지 안쪽 데이터 로딩은 여전히 `isLoading`, `isRefetching`, `isPending`을 컴포넌트에서 분기하는 방식이 주류이고 (`private-layout.tsx`, `step-main-quest-page.tsx`, `step-theme-page.tsx`), 리롤처럼 부분 갱신이 필요한 지점은 `isPending`과 `isLoading`을 `||`로 합쳐 같이 쓰는 패턴을 따르고 있습니다.
+**아직 굳지 않은 지점**
+
+queryKey 중복이 있습니다. 같은 자원이 `['quest', 'me']`와 `['main-quest', 'user']`로 겹쳐 들어가 invalidate 시점에 두 키를 모두 호출해야 하는 경우가 생깁니다. `use-post-user-sub-quest-log.ts`가 여덟 개의 `invalidateQueries`를 나란히 부르는 흐름이 대표적입니다.
+
+실제 데이터 훅은 전부 `useQuery`이고 `useSuspenseQuery`는 한 곳도 쓰지 않아, 최상위 `Suspense`의 이점이 실질적으로는 라우트 코드 스플릿 로딩에만 걸립니다. 페이지 안쪽 데이터 로딩은 여전히 `isLoading`, `isRefetching`, `isPending`을 컴포넌트에서 분기하는 방식이 주류이고 (`private-layout.tsx`, `step-main-quest-page.tsx`, `step-theme-page.tsx`), 리롤처럼 부분 갱신이 필요한 지점은 `isPending`과 `isLoading`을 `||`로 합쳐 쓰는 패턴을 따릅니다.
 
 ## 남은 질문
 

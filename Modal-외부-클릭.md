@@ -15,13 +15,36 @@ Accepted
 `src/shared/model/use-outside-click.ts`에 `useOutsideClick` 훅을 두고, 바텀 시트 루트 ref의 `contains(event.target)` 결과로 내부 클릭인지 판별합니다. 내부면 조기 리턴, 외부면 전달받은 콜백을 호출합니다.
 
 ```ts
-if (ref.current.contains(event.target)) {
-  return;
-}
-callback();
+// src/shared/model/use-outside-click.ts
+export const useOutsideClick = (
+  ref: React.RefObject<HTMLElement | null>,
+  callback: () => void
+) => {
+  useEffect(() => {
+    const handleClick = (event: MouseEvent | TouchEvent) => {
+      if (!ref.current) return;
+      if (!(event.target instanceof Node)) return;
+      if (ref.current.contains(event.target)) return;
+      callback();
+    };
+
+    document.addEventListener('mousedown', handleClick);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+    };
+  }, [ref, callback]);
+};
 ```
 
-리스너는 `document`의 `mousedown` 이벤트에 붙입니다. `click` 대신 `mousedown`을 쓰는 이유는 클릭 시작 시점에 판정해 드래그 같은 예외 동작이 발생해도 의도에 맞게 닫히도록 하기 위함입니다. `BottomSheet`에서는 루트 `div`의 ref를 이 훅에 넘겨 `onClose`를 외부 클릭 콜백으로 연결합니다(`src/shared/ui/bottom-sheet/bottom-sheet.tsx`).
+리스너는 `document`의 `mousedown` 이벤트에 붙입니다. `click` 대신 `mousedown`을 쓰는 이유는 클릭 시작 시점에 판정해 드래그 같은 예외 동작이 발생해도 의도에 맞게 닫히도록 하기 위함입니다. `event.target`이 `Node`가 아닌 케이스(일부 브라우저의 합성 이벤트, 특정 DOM 구현)도 조기 반환으로 거릅니다.
+
+`BottomSheet`에서는 루트 `div`의 ref를 이 훅에 넘겨 `onClose`를 외부 클릭 콜백으로 연결합니다.
+
+```tsx
+// src/shared/ui/bottom-sheet/bottom-sheet.tsx
+const bottomSheetRef = useRef<HTMLDivElement>(null);
+useOutsideClick(bottomSheetRef, onClose);
+```
 
 Portal로 렌더된 DOM이어도 `ref.current.contains`는 실제 DOM 트리를 따라 판정하므로 Portal 구조와 자연스럽게 맞물립니다. React 트리의 부모-자식 관계가 아니라 실제 DOM 포함 관계를 보기 때문에 별도 예외 처리 없이 동작합니다.
 

@@ -22,4 +22,4 @@ React Native 앱의 WebView 연동 과정에서 세 가지 이슈가 관찰되�
 
 웹과 앱의 세션 저장소가 격리되어, 웹에서 로그아웃한 상태가 앱 재접속 시점에도 일관되게 반영됩니다. 안드로이드와 iOS 사이의 메시지 수신 동작도 한 방향으로 정렬되어 디버깅 비용이 줄어듭니다. 쿠키 공유가 필요한 시나리오가 새로 생기면 `sharedCookiesEnabled` 정책을 앱 쪽에서 다시 검토해야 합니다.
 
-웹 쪽에서 WebView로 보내는 메시지 타입은 `src/shared/config/web-view.ts`의 `MESSAGE_TYPES` 상수로 고정합니다. 현재 정의된 타입은 `AUTH_SUCCESS`, `AUTH_ERROR`, `OPEN_EXTERNAL_BROWSER`, `PICK_IMAGES`, `IMAGES_SELECTED`입니다.
+웹에서 WebView로 보내는 메시지 타입 정의는 [[Architecture & Structure]]의 메시지 프로토콜 섹션을 참조합니다.

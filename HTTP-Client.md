@@ -212,4 +212,4 @@ const data = await api.get<any>('/data', options1);
 - `Content-Type: application/json`이 기본값
 - `params` 옵션을 사용하여 쿼리 파라미터를 자동으로 URL 인코딩
 - 모든 HTTP 메서드(GET, POST, PUT, PATCH, DELETE)에서 params 사용 가능
-- interceptor, token은 추후 인증 관련 로직 작업 시 별도 파일로 추가 예정
+- interceptor와 401 재시도, 쿠키 기반 인증 흐름은 [[HTTP Client 설계]]에 정리되어 있습니다
