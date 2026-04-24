@@ -8,10 +8,26 @@
 - 스토어 배포 없이 빠른 수정 가능
 - React Native 학습 부담 최소화
 
-### Why Multirepo
+### WebView Bridge
 
-웹과 앱에서 공유되는 코드는 브릿지에서 사용되는 일부 타입 정의에 한정되어 있습니다.
-모노레포의 이점보다 단점이 크다고 판단되어 멀티레포로 구성했습니다.
+네이티브 기능을 웹에서 호출할 수 있도록 양방향 메시지 브릿지를 설계했습니다.
+
+웹과 앱이 공유하는 코드가 이 브릿지에서 사용되는 일부 타입 정의에 한정되어 있어, 모노레포의 이점보다 관리 비용이 크다고 판단해 멀티레포로 구성했습니다.
+
+#### 메시지 프로토콜
+
+단일 JSON 포맷(`{ type, data }`)으로 통신하고, 타입은 전역 상수로 고정합니다.
+
+```ts
+// src/shared/config/web-view.ts
+export const MESSAGE_TYPES = {
+  AUTH_SUCCESS: 'AUTH_SUCCESS',
+  AUTH_ERROR: 'AUTH_ERROR',
+  OPEN_EXTERNAL_BROWSER: 'OPEN_EXTERNAL_BROWSER',
+  PICK_IMAGES: 'PICK_IMAGES',
+  IMAGES_SELECTED: 'IMAGES_SELECTED',
+} as const;
+```
 
 ### Project Structure
 
