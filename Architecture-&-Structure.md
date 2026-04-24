@@ -58,3 +58,28 @@ src/
 ├── shared/       # 공유 유틸리티, UI 컴포넌트, API 클라이언트
 └── assets/       # 정적 리소스
 ```
+
+### 전환 배경과 검토 고민
+
+역할 기반 구조에서 FSD로 전환하기까지 다음과 같은 점을 검토했습니다.
+
+**FSD 적합성**
+
+FSD는 도메인 경계가 명확하고 feature 독립성이 높은 프로젝트에 적합합니다.
+
+- 잘 맞는 케이스: 쇼핑몰, 뉴스피드, 투두처럼 feature 단위 경계가 뚜렷한 서비스
+- 잘 맞지 않는 케이스: 대시보드, 협업툴처럼 도메인 경계가 흐리고 feature 간 공유가 많은 서비스
+
+**운영하며 남은 고민**
+
+- Barrel 파일: 빌드 퍼포먼스와 순환 의존 탐지에 불리해 제거 방향으로 운영 중. 현재 `src/` 전역에서 `index.ts` 재노출은 `src/app/mocks/index.ts` 한 건만 남음
+- Entities 간 cross-import: FSD 규칙대로 금지. `src/entities/**`에서 `@/entities/` 상호 참조 사용처 없음
+- API 요청/응답 타입 배치: entity 내부와 feature 내부 `model/`에 분산 배치. 공용 요청 설정은 `src/shared/api/`
+- Fetch 함수와 query/mutation 분리: 순수 fetch는 `src/shared/api/{entity}.ts`로 모으고, react-query 훅은 `entities`, `features`, `pages` 하위 `api/` 폴더에서 호출하는 절충 형태
+
+**대안으로 검토한 구조**
+
+- 계층형 아키텍처: DTO 타입은 API 레이어, 도메인 타입은 Service 레이어로 분리
+- DDD: API 레이어, 인프라 레이어, Application Service 레이어로 세분화
+
+대안들은 MVP 단계에서 오버엔지니어링 리스크가 커 보여 FSD 기반에서 필요한 요소만 흡수하는 방향으로 진행합니다.
